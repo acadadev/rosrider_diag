@@ -148,6 +148,9 @@ class ROSRiderParamGUI:
                 'CURRENT_KI': {'type': 'float', 'widget': 'entry', 'min': 0.0 },
                 'INNER_LIMIT': {'type': 'uint16', 'widget': 'entry', 'min': 0, 'max_func': 'pwm_scale_limited_minus_1' },
             },
+            'Gentle Braking': {
+                'GENTLE_BRAKING': {'type': 'bool', 'widget': 'select', 'options': {0: 'Disabled', 1: 'Enabled'} },
+            },
             'Back EMF Limit': {
                 'EB_FF_LIMIT': {'type': 'float', 'widget': 'entry', 'min': 0.0, 'max': 12.0 },
             },
@@ -158,6 +161,9 @@ class ROSRiderParamGUI:
             },
             'Current Measurement Filter': {
                 'CURRENT_FILTER_TYPE': {'type': 'uint8', 'widget': 'select', 'options': { 0: 'None', 1: 'EWMA4', 2: 'EWMA8', 3: 'EWMA16'} },
+            },
+            'Use Filtered Current for the Current Loop': {
+                'CURRENT_FILTERED': {'type': 'bool', 'widget': 'select', 'options': { 0: 'Disabled', 1: 'Enabled'} },
             },
             'Use Averaged Voltage for Inner Loop Calculations': {
                 'VOLTAGE_FILTER': {'type': 'bool', 'widget': 'select', 'options': { 0: 'Disabled', 1: 'Enabled'} },
