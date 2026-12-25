@@ -135,9 +135,7 @@ class ROSRiderParamGUI:
             },
             'Torque Constants': {
                 'LEFT_KT': {'type': 'float', 'widget': 'entry', 'min': 0.0, 'max': 0.16 },
-                'LEFT_KT_W': {'type': 'float', 'widget': 'entry', 'min': -0.016, 'max': 0.16 },
                 'RIGHT_KT': {'type': 'float', 'widget': 'entry', 'min': 0.0, 'max': 0.16 },
-                'RIGHT_KT_W': {'type': 'float', 'widget': 'entry', 'min': -0.016, 'max': 0.16 },
             },
             'Reference Constants': {
                 'CURRENT_MULTIPLIER_LEFT': {'type': 'float', 'widget': 'entry', 'min': 1.0, 'max': 32.0 },
@@ -160,9 +158,6 @@ class ROSRiderParamGUI:
             },
             'Current Measurement Filter': {
                 'CURRENT_FILTER_TYPE': {'type': 'uint8', 'widget': 'select', 'options': { 0: 'None', 1: 'EWMA4', 2: 'EWMA8', 3: 'EWMA16'} },
-            },
-            'Outer Loop Output Filter': {
-                'OUTPUT_FILTER_TYPE': {'type': 'uint8', 'widget': 'select', 'options': { 0: 'None', 1: 'Tanh', 2: 'Sigmoid'} },
             },
             'Use Averaged Voltage for Inner Loop Calculations': {
                 'VOLTAGE_FILTER': {'type': 'bool', 'widget': 'select', 'options': { 0: 'Disabled', 1: 'Enabled'} },
@@ -207,6 +202,7 @@ class ROSRiderParamGUI:
             'Power Bus Fuses': {
                 'BAT_VOLTS_LOW': {'type': 'float', 'widget': 'entry', 'min': 6.0, 'max': 15.0 },
                 'BAT_VOLTS_HIGH': {'type': 'float', 'widget': 'entry', 'min': 6.0, 'max': 15.0 },
+                'BAT_VOLTS_CUTOFF': {'type': 'float', 'widget': 'entry', 'min': 6.0, 'max': 15.0 },
             },
             'Software Fuses': {
                  'MAIN_AMP_LIMIT': {'type': 'float', 'widget': 'entry', 'min': 0.0, 'max': 7.2 },
@@ -236,19 +232,6 @@ class ROSRiderParamGUI:
                     }
                 },
             },
-            'I2C Sync': {
-                'AUTO_SYNC': {'type': 'bool', 'widget': 'select', 'options': {0: 'Disabled', 1: 'Enabled'} },
-                'SYNC_INTERVAL': {'type': 'uint8', 'widget': 'entry', 'min': 2, 'max': 255},
-                'SYNC_KP': {'type': 'uint16', 'widget': 'entry', 'min': 0, 'max': 65535 },
-                'SYNC_KI': {'type': 'uint16', 'widget': 'entry', 'min': 0, 'max': 65535},
-                'SYNC_LIMIT': {'type': 'uint16', 'widget': 'entry', 'min': 0, 'max': 65535},
-                'DT_I2C': {'type': 'uint16', 'widget': 'entry', 'min': 1, 'max': 1024},
-                'DT_THRESHOLD': {'type': 'uint16', 'widget': 'entry', 'min': 1, 'max': 1024},
-            },
-            'Math': {
-                'TANH_DIV': {'type': 'float', 'widget': 'entry', 'min': 0.001, 'max': 2.0 },
-                'SIGM_DIV': {'type': 'float', 'widget': 'entry', 'min': 0.001, 'max': 10.0 },
-            },
             'Power Save': {
                 'MAX_IDLE_SECONDS': {'type': 'uint16', 'widget': 'entry', 'min': 0, 'max': 86400 },
             },
@@ -263,9 +246,6 @@ class ROSRiderParamGUI:
             'Cross Coefficients': {
                 'CROSS_K_LEFT': {'type': 'float', 'widget': 'entry', 'min': -128.0, 'max': 128.0 },
                 'CROSS_K_RIGHT': {'type': 'float', 'widget': 'entry', 'min': -128.0, 'max': 128.0 },
-            },
-            'Automatic Braking': {
-                'AUTO_BRAKE': {'type': 'bool', 'widget': 'select', 'options': {0: 'Disabled', 1: 'Enabled'} },
             },
         },
     }

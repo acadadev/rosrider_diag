@@ -25,8 +25,8 @@ class PlotWindow(QtWidgets.QMainWindow):
         self.x_max = 60 # 60 second sliding window
 
         # Fixed Y Limits as requested (Autoscaling is disabled)
-        self.linear_y_min = -0.5
-        self.linear_y_max = 0.5
+        self.linear_y_min = -1.0
+        self.linear_y_max = 1.0
         self.angular_y_min = -2.0
         self.angular_y_max = 2.0
 
@@ -136,7 +136,7 @@ class OdomCmdVelPlotter(Node):
         self.start_time = self.get_clock().now().nanoseconds / 1e9
 
         # Subscriptions
-        self.create_subscription(Twist, '/cmd_vel_nav', self.cmd_vel_callback, 10)
+        self.create_subscription(Twist, '/cmd_vel', self.cmd_vel_callback, 10)
         self.create_subscription(Odometry, '/odom', self.odom_callback, 10)
 
     def get_current_time(self):
